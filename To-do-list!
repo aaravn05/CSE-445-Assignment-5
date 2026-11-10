@@ -1,10 +1,10 @@
 My Parts (Dennis)
 
 Assignment 5
-- Password hashing DLL (my unique part): Done maybe
-- Cookie component: Done maybe 
-- Web service (my A3 services): Done, still needs deploying to WebStrar maybe
-- Default page + Service Directory + test sections: Done maybe 
+- Password hashing DLL: Code written, needs testing in Visual Studio
+- Cookie component: Code written, needs testing in Visual Studio
+- Web service: Done (your A3 work), needs deploying to WebStrar
+- Default page + Directory + test sections: Code written, needs testing in Visual Studio
 
 Assignment 6
 - Signup page (with captcha): To do
