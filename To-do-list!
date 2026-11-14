@@ -16,18 +16,12 @@ Assignment 6
 
 ## My Parts (Aarav)
 
-WebDownload WCF/WSDL service: Reuse from Assignment 3, deploy to WebStrar, test
-
-WebDownload TryIt interface: Reuse/adapt Assignment 3 TryIt code and integrate into Default page
-
-Local Component #1: To do / determine
-
-Local Component #2: To do / determine
-
-Add my service + components to Service Directory: To do
-
-Integrate my parts with team Default.aspx application: To do
-
-Test all my components and service in Visual Studio: To do
-
-Final integration / submission testing: To do
+### Assignment 5
+- Global.asax component: To do
+- User Control component: To do
+- WebDownload WCF/WSDL service: Reuse from Assignment 3, deploy to WebStrar, test
+- WebDownload TryIt: Reuse Assignment 3 TryIt and integrate into Default page
+- Add Global.asax, User Control, and WebDownload to Service Directory: To do
+- Integrate my components with team application: To do
+- Test all my components + WebDownload in Visual Studio: To do
+- Final A5 integration/submission testing: To do
