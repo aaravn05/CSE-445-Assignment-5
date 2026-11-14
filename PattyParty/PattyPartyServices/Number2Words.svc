@@ -1,0 +1,1 @@
+<%@ ServiceHost Language="C#" Debug="true" Service="PattyPartyServices.Number2WordsService" CodeBehind="Number2Words.svc.cs" %>

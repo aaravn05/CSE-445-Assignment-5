@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Patty Party menu catalog (data management layer). Read by OrderService. -->
+<Menu>
+  <Items>
+    <Item id="1" name="Classic Party Patty" category="Burgers" price="6.49" toppings="true"
+          description="Quarter-pound charbroiled patty on a toasted brioche bun with Party Sauce." />
+    <Item id="2" name="Double Party Patty" category="Burgers" price="8.99" toppings="true"
+          description="Two charbroiled patties, double the party." />
+    <Item id="3" name="Smash Bash Burger" category="Burgers" price="9.49" toppings="true"
+          description="Two crispy-edged smashed patties with caramelized onions." />
+    <Item id="4" name="Veggie Fiesta Burger" category="Burgers" price="7.99" toppings="true"
+          description="House black bean and corn patty with chipotle mayo." />
+    <Item id="5" name="Crispy Chicken Party" category="Sandwiches" price="7.49" toppings="true"
+          description="Buttermilk fried chicken breast with slaw." />
+    <Item id="6" name="Party Fries" category="Sides" price="3.29" toppings="false"
+          description="Crispy shoestring fries with seasoning salt." />
+    <Item id="7" name="Onion Ring Confetti" category="Sides" price="3.99" toppings="false"
+          description="Beer-battered onion rings." />
+    <Item id="8" name="Sweet Potato Fries" category="Sides" price="3.79" toppings="false"
+          description="Sweet potato fries with honey dip." />
+    <Item id="9" name="Celebration Shake" category="Drinks" price="4.99" toppings="false"
+          description="Hand-spun vanilla, chocolate or strawberry shake." />
+    <Item id="10" name="Fountain Drink" category="Drinks" price="2.29" toppings="false"
+          description="Any soda, iced tea or lemonade, free refills." />
+  </Items>
+  <Toppings>
+    <Topping name="Lettuce" price="0.00" />
+    <Topping name="Tomato" price="0.00" />
+    <Topping name="Onion" price="0.00" />
+    <Topping name="Pickles" price="0.00" />
+    <Topping name="Party Sauce" price="0.00" />
+    <Topping name="Cheese" price="0.75" />
+    <Topping name="Grilled Onions" price="0.50" />
+    <Topping name="Jalapenos" price="0.50" />
+    <Topping name="Avocado" price="1.25" />
+    <Topping name="Bacon" price="1.50" />
+    <Topping name="Fried Egg" price="1.25" />
+  </Toppings>
+</Menu>
