@@ -116,7 +116,7 @@
                     <tr>
                    <td>Ruchita Basavaraj Alur</td>
                    <td>Local component (Session State)</td>
-                   <td>SessionStateComponent.SaveItem / GetItem / ClearItem</td>
+                   <td>SessionStateComponent.SaveLastViewedItem / GetLastViewedItem / ClearLastViewedItem</td>
                    <td>item (string)</td>
                    <td>string</td>
                    <td>Stores, retrieves and clears a menu item using ASP.NET session state.</td>
