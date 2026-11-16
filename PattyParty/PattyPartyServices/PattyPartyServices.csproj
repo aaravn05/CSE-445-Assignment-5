@@ -78,7 +78,6 @@
       <DependentUpon>OrderService.svc</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Proxies\DeliveryFeeCalculatorClient.cs" />
     <Compile Include="ServiceCommon.cs" />
     <Compile Include="WeatherService.svc.cs">
       <DependentUpon>WeatherService.svc</DependentUpon>
