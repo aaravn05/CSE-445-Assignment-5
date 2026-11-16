@@ -157,6 +157,64 @@ namespace PattyPartyTryIt
                    "<br />Last saved: " + HttpUtility.HtmlEncode(p.LastSaved);
         }
 
+              
+// ============================== Session State component (Ruchita Alur) ==============================
+
+/// <summary>
+/// Saves the last viewed menu item in the current user's session.
+/// </summary>
+protected void btnSessionSave_Click(object sender, EventArgs e)
+{
+    try
+    {
+        string itemName = txtSessionItem.Text.Trim();
+
+        SessionStateComponent.SaveLastViewedItem(Session, itemName);
+
+        lblSessionResult.Text =
+            "Success! Saved menu item: " +
+            HttpUtility.HtmlEncode(itemName);
+    }
+    catch (ArgumentException ex)
+    {
+        lblSessionResult.Text =
+            "Error: " + HttpUtility.HtmlEncode(ex.Message);
+    }
+}
+
+/// <summary>
+/// Retrieves the last viewed menu item from the current session.
+/// </summary>
+protected void btnSessionRetrieve_Click(object sender, EventArgs e)
+{
+    string itemName =
+        SessionStateComponent.GetLastViewedItem(Session);
+
+    if (string.IsNullOrEmpty(itemName))
+    {
+        lblSessionResult.Text =
+            "No menu item has been saved in this session.";
+    }
+    else
+    {
+        lblSessionResult.Text =
+            "Retrieved menu item: " +
+            HttpUtility.HtmlEncode(itemName);
+    }
+}
+
+/// <summary>
+/// Clears the last viewed menu item from the current session.
+/// </summary>
+protected void btnSessionClear_Click(object sender, EventArgs e)
+{
+    SessionStateComponent.ClearLastViewedItem(Session);
+
+    lblSessionResult.Text =
+        "Session item cleared successfully.";
+}
+
+
         // ============================== Number2Words (SOAP) ==============================
 
         /// <summary>Invokes Number2Words with the number typed by the user.</summary>
