@@ -78,6 +78,7 @@ clude="Web.config" />
 
   <Compile Include="Properties\AssemblyInfo.cs" />
   <Compile Include="Proxies\ServiceProxies.cs" />
+  <Compile Include="Proxies\DeliveryFeeCalculatorClient.cs" />
   <Compile Include="Components\ProfileCookie.cs" />
   <Compile Include="Components\SessionStateComponent.cs" />
  </ItemGroup>
