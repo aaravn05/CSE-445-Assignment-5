@@ -362,6 +362,7 @@
             </div>
       
 <!-- Delivery Fee Calculator TryIt -->
+<div class="service" id="tryit-delivery">
 <h2>Delivery Fee Calculator (WCF SOAP Service)</h2>
 
 <p>
