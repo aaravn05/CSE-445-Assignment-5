@@ -80,8 +80,7 @@ clude="Web.config" />
   <Compile Include="Proxies\ServiceProxies.cs" />
   <Compile Include="Components\ProfileCookie.cs" />
   <Compile Include="Components\SessionStateComponent.cs" />
-  <Compile Include="Components\SessionStateComponent.cs" />
-</ItemGroup>
+ </ItemGroup>
   <ItemGroup>
     <!-- Dennis Gibson's local DLL component (password hashing) -->
     <ProjectReference Include="..\PattyCrypto\PattyCrypto.csproj">
