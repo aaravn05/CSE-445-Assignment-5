@@ -113,7 +113,15 @@
 
                     <!-- ===== Ruchita Basavaraj Alur: add your rows here (copy a row above) ===== -->
                     <tr class="member"><td colspan="7">Ruchita Basavaraj Alur</td></tr>
-                    <tr><td>Ruchita Basavaraj Alur</td><td colspan="6">Components and service to be added.</td></tr>
+                    <tr>
+                   <td>Ruchita Basavaraj Alur</td>
+                   <td>Local component (Session State)</td>
+                   <td>SessionStateComponent.SaveItem / GetItem / ClearItem</td>
+                   <td>item (string)</td>
+                   <td>string</td>
+                   <td>Stores, retrieves and clears a menu item using ASP.NET session state.</td>
+                   <td><a href="#tryit-session">TryIt</a></td>
+                    </tr>
                 </table>
             </div>
 
