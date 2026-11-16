@@ -122,6 +122,16 @@
                    <td>Stores, retrieves and clears a menu item using ASP.NET session state.</td>
                    <td><a href="#tryit-session">TryIt</a></td>
                     </tr>
+
+              <tr>
+    <td>Ruchita Basavaraj Alur</td>
+    <td>WSDL service (SOAP)</td>
+    <td>CalculateDeliveryFee</td>
+    <td>orderSubtotal (decimal), distanceMiles (decimal)</td>
+    <td>DeliveryFeeResult</td>
+    <td>Calculates delivery availability and fee based on order subtotal and delivery distance.</td>
+    <td><a href="#tryit-delivery">TryIt</a></td>
+             </tr>
                 </table>
             </div>
 
