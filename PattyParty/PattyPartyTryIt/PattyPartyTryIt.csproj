@@ -61,7 +61,7 @@
   <Content Include="Staff\StaffPage.aspx" />
   <Content Include="Web.config" />
 </ItemGroup>
-clude="Web.config" />
+
   <ItemGroup>
   <Compile Include="Default.aspx.cs">
     <DependentUpon>Default.aspx</DependentUpon>
