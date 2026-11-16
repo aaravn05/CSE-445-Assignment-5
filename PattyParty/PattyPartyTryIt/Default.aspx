@@ -125,6 +125,55 @@
                 </table>
             </div>
 
+                    
+<!-- ===================== Session State component (Ruchita Alur) ===================== -->
+<div class="service" id="tryit-session">
+    <h2>SessionStateComponent (Local component, Ruchita Alur)</h2>
+
+    <p>
+        This component demonstrates ASP.NET Session State.
+        It saves the last viewed menu item for the current user,
+        retrieves it, and clears it when requested.
+    </p>
+
+    <p class="meta">
+        Operations:
+        <span class="sig">SaveLastViewedItem(session, itemName)</span>,
+        <span class="sig">GetLastViewedItem(session)</span>,
+        <span class="sig">ClearLastViewedItem(session)</span>
+    </p>
+
+    <div class="row">
+        <label for="txtSessionItem">Menu item:</label>
+        <asp:TextBox ID="txtSessionItem" runat="server"
+            Text="Classic Party Patty" />
+    </div>
+
+    <div class="row">
+        <asp:Button ID="btnSessionSave" runat="server"
+            Text="Save Item" CssClass="btn"
+            OnClick="btnSessionSave_Click" />
+
+        <asp:Button ID="btnSessionRetrieve" runat="server"
+            Text="Retrieve Item" CssClass="btn"
+            OnClick="btnSessionRetrieve_Click" />
+
+        <asp:Button ID="btnSessionClear" runat="server"
+            Text="Clear Item" CssClass="btn"
+            OnClick="btnSessionClear_Click" />
+    </div>
+
+    <p class="hint">
+        Test: Save Classic Party Patty, retrieve it, change the
+        textbox and retrieve again, then clear the session value.
+        Each browser session maintains its own value.
+    </p>
+
+    <asp:Label ID="lblSessionResult" runat="server"
+        CssClass="out" Text="Session result will appear here." />
+</div>
+
+
             <!-- ===================== Local component: PattyCrypto DLL (Dennis Gibson) ===================== -->
             <div class="service" id="tryit-hash">
                 <h2>PattyCrypto.PasswordHasher (Local component: DLL, Dennis Gibson)</h2>
