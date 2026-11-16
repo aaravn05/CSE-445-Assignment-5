@@ -423,6 +423,48 @@ protected void btnSessionClear_Click(object sender, EventArgs e)
             }
         }
 
+        
+protected void btnCalculateDeliveryFee_Click(object sender, EventArgs e)
+{
+    try
+    {
+        decimal subtotal;
+        decimal distance;
+
+        if (!decimal.TryParse(txtDeliverySubtotal.Text, out subtotal) ||
+            !decimal.TryParse(txtDeliveryDistance.Text, out distance))
+        {
+            lblDeliveryFeeResult.Text =
+                "Please enter valid numbers for subtotal and distance.";
+            return;
+        }
+
+        using (var client = new PattyPartyTryIt.Proxies.DeliveryFeeCalculatorClient())
+        {
+            var result = client.CalculateDeliveryFee(subtotal, distance);
+
+            if (result.IsAvailable)
+            {
+                lblDeliveryFeeResult.Text =
+                    result.Message + " Delivery Fee: $" +
+                    result.Fee.ToString("0.00");
+            }
+            else
+            {
+                lblDeliveryFeeResult.Text = result.Message;
+            }
+
+            client.Close();
+        }
+    }
+    catch (Exception ex)
+    {
+        lblDeliveryFeeResult.Text =
+            "Service error: " + ex.Message;
+    }
+}
+
+
         // ============================== Display helpers ==============================
 
         /// <summary>Shows a CartSummary: message, item count, subtotal, and the lines in a table.</summary>
