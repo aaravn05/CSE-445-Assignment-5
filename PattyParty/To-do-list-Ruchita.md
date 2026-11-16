@@ -3,30 +3,40 @@
 ## Assignment 5
 
 ### Local Components
-- Global.asax component: To do
+
+- Global.asax component (Application_Start and Session_Start): To do
 - Session State component: To do
-- Add TryIt sections for both components: To do
+- Add TryIt section for Global.asax: To do
+- Add TryIt section for Session State: To do
 - Add both components to the Service Directory: To do
 
 ### Web Service
-- Identify or create my own WCF/REST web service: To do
-- Integrate the web service with PattyParty: To do
-- Create TryIt section for my web service: To do
-- Deploy my web service on WebStrar Page3: To do
-- Link TryIt section to deployed web service: To do
+
+- Develop a new Delivery Fee Calculator WCF Web Service: To do
+- Create service interface and implementation: To do
+- Create DeliveryFeeCalculator.svc: To do
+- Integrate the service into PattyParty: To do
+- Add Delivery Fee Calculator TryIt section to Default.aspx: To do
+- Deploy the service to WebStrar Page3: To do
+- Connect TryIt section to the deployed service URL: To do
 
 ### Integration and Testing
-- Modify Default.aspx and Default.aspx.cs: To do
-- Modify Default.aspx.designer.cs: To do
-- Test my components on Visual Studio: To do
-- Test my web service: To do
-- Test the integration with the team’s application: To do
-- Prepare the zip file of my individual Assignment 5: To do
+
+- Update Default.aspx: To do
+- Update Default.aspx.cs: To do
+- Update Default.aspx.designer.cs: To do
+- Update project configuration (.csproj): To do
+- Test Global.asax component: To do
+- Test Session State component: To do
+- Test Delivery Fee Calculator service: To do
+- Test integrated Patty Party application: To do
+- Add code comments and documentation: To do
+- Prepare individual Assignment 5 submission ZIP: To do
 
 ## Assignment 6
 
-- Help in improving the Default page: To do
-- Modify the Service Directory: To do
-- Integrate the components and web services of the team: To do
-- Help in deploying WebStrar Page0: To do
-- Test the whole application: To do
+- Help improve the Default page: To do
+- Update the Service Directory: To do
+- Integrate team components and services: To do
+- Help out with WebStrar Page0 implementation: To do
+- Test the whole integrated system: To do
