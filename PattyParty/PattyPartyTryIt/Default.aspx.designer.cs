@@ -30,6 +30,14 @@ namespace PattyPartyTryIt
         protected global::System.Web.UI.WebControls.Button btnCookieClear;
         protected global::System.Web.UI.WebControls.Label lblCookieResult;
 
+        
+        // Session State TryIt (Ruchita Alur)
+        protected global::System.Web.UI.WebControls.TextBox txtSessionItem;
+        protected global::System.Web.UI.WebControls.Button btnSessionSave;
+        protected global::System.Web.UI.WebControls.Button btnSessionRetrieve;
+        protected global::System.Web.UI.WebControls.Button btnSessionClear;
+        protected global::System.Web.UI.WebControls.Label lblSessionResult;
+
         // Number2Words
         protected global::System.Web.UI.WebControls.Label lblN2WUrl;
         protected global::System.Web.UI.WebControls.TextBox txtNumber;
