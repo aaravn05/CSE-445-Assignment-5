@@ -9,7 +9,7 @@ ASP.NET Web Forms on .NET Framework 4.8 (not ASP.NET Core), WCF services, XML da
 |---|---|---|---|
 | Dennis Gibson | codesherpapaul-max | Page1 | 33.3% |
 | Aarav Neogy | aaravn05 | Page2 | 33.3% |
-| Ruchita Basavaraj Alur | (add) | Page3 | 33.3% |
+| Ruchita Basavaraj Alur | Ruchita-2005 | Page3 | 33.3% |
 
 Page0 is shared: it holds the whole web app for Assignment 6.
 
