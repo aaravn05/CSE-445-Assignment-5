@@ -460,7 +460,7 @@ protected void btnCalculateDeliveryFee_Click(object sender, EventArgs e)
     catch (Exception ex)
     {
         lblDeliveryFeeResult.Text =
-            "Service error: " + ex.Message;
+            "Service error: " + HttpUtility.HtmlEncode(ex.Message);
     }
 }
 
