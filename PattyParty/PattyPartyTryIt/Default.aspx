@@ -360,6 +360,52 @@
                     </asp:GridView>
                 </div>
             </div>
+      
+<!-- Delivery Fee Calculator TryIt -->
+<h2>Delivery Fee Calculator (WCF SOAP Service)</h2>
+
+<p>
+    Calculate delivery charges based on order subtotal
+    and delivery distance.
+</p>
+
+<div class="tryit-section">
+
+    <p>
+        <asp:Label ID="lblDeliverySubtotal"
+            runat="server"
+            Text="Order Subtotal ($):" />
+        <br />
+        <asp:TextBox ID="txtDeliverySubtotal"
+            runat="server"
+            Text="25.00" />
+    </p>
+
+    <p>
+        <asp:Label ID="lblDeliveryDistance"
+            runat="server"
+            Text="Delivery Distance (miles):" />
+        <br />
+        <asp:TextBox ID="txtDeliveryDistance"
+            runat="server"
+            Text="4" />
+    </p>
+
+    <p>
+        <asp:Button ID="btnCalculateDeliveryFee"
+            runat="server"
+            Text="Calculate Delivery Fee"
+            OnClick="btnCalculateDeliveryFee_Click" />
+    </p>
+
+    <p>
+        <asp:Label ID="lblDeliveryFeeResult"
+            runat="server"
+            EnableViewState="true" />
+    </p>
+
+</div>
+
         </div>
     </form>
 </body>
