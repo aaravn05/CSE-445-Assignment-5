@@ -57,15 +57,20 @@
   <ItemGroup>
     <Content Include="App_Data\dictionary.txt" />
     <Content Include="App_Data\menu.xml" />
+    <Content Include="DeliveryFeeCalculator.svc" />
     <Content Include="Number2Words.svc" />
     <Content Include="OrderService.svc" />
     <Content Include="WeatherService.svc" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="IDeliveryFeeCalculator.cs" />
     <Compile Include="INumber2Words.cs" />
     <Compile Include="IOrderService.cs" />
     <Compile Include="IWeatherService.cs" />
+    <Compile Include="DeliveryFeeCalculator.svc.cs">
+    <DependentUpon>DeliveryFeeCalculator.svc</DependentUpon>
+</Compile>
     <Compile Include="Number2Words.svc.cs">
       <DependentUpon>Number2Words.svc</DependentUpon>
     </Compile>
