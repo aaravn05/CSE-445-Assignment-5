@@ -1,4 +1,5 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="PattyPartyTryIt.Default" MaintainScrollPositionOnPostback="true" %>
+<%@ Register Src="~/Components/Captcha.ascx" TagPrefix="uc" TagName="Captcha" %>
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -51,14 +52,19 @@
                 <p>Patty Party is a service-oriented web application for a fictional burger restaurant. Customers can browse the
                    menu and toppings, add items to a cart, check the 5-day delivery weather, and place delivery orders. The
                    restaurant hotline number is shown as an easy-to-remember vanity number (1-800-PATTY-PARTY).</p>
-                <p><b>Signing up:</b> new customers register on the Member page with a username, a password and an image
-                   verifier (captcha). Passwords are hashed locally with the PattyCrypto DLL before being saved to Member.xml.
-                   Staff accounts are added by the administrator to Staff.xml. (Member and Staff pages are completed in Assignment 6.)</p>
+                <p><b>Member accounts:</b> new customers can sign up with a username, password and image verifier (CAPTCHA).
+                   Passwords are hashed locally with the PattyCrypto DLL before being saved to Member.xml. Member signup,
+                   member login and the protected Member page are implemented.</p>
+                <p><b>Staff accounts:</b> staff sign in using administrator-managed accounts stored in Staff.xml. Staff login
+                   and the protected Staff page are implemented.</p>
                 <p><b>How to test (TA / grader):</b> every component and service is listed in the Service Directory below, and each
                    row links to a TryIt section on this page with sample inputs already filled in. Test cases are listed in each section.</p>
                 <div class="nav">
-                    <a class="btn" href="Member/MemberPage.aspx">Member page</a>
-                    <a class="btn" href="Staff/StaffPage.aspx">Staff page</a>
+                    <a class="btn" href="Member/Signup.aspx">Member Signup</a>
+                    <a class="btn" href="Member/Login.aspx">Member Login</a>
+                    <a class="btn" href="Member/MemberPage.aspx">Member Page</a>
+                    <a class="btn" href="Staff/StaffLogin.aspx">Staff Login</a>
+                    <a class="btn" href="Staff/StaffPage.aspx">Staff Page</a>
                 </div>
             </div>
 
@@ -86,6 +92,12 @@
                     <tr><td>Dennis Gibson</td><td>DLL class library (PattyCrypto)</td><td>PasswordHasher.VerifyPassword</td><td>password (string), storedValue (string)</td><td>bool</td>
                         <td>Re-hashes a typed password with the stored salt and compares. Used at login.</td>
                         <td><a href="#tryit-hash">TryIt</a></td></tr>
+                    <tr><td>Dennis Gibson</td><td>ASP.NET Web Forms authentication</td><td>Member signup and login</td><td>username, password, CAPTCHA</td><td>authenticated member session</td>
+                        <td>Creates member accounts in Member.xml, verifies hashed passwords, and protects the Member page.</td>
+                        <td><a href="Member/Signup.aspx">Signup</a> / <a href="Member/Login.aspx">Login</a></td></tr>
+                    <tr><td>Dennis Gibson</td><td>ASP.NET Web Forms authentication</td><td>Staff login and authorization</td><td>username, password</td><td>authenticated staff session</td>
+                        <td>Verifies administrator-managed Staff.xml credentials and protects the Staff page with staff authorization.</td>
+                        <td><a href="Staff/StaffLogin.aspx">Login</a> / <a href="Staff/StaffPage.aspx">Staff page</a></td></tr>
                     <tr><td>Dennis Gibson</td><td>Cookie (state management)</td><td>ProfileCookie.Save / Load / Clear</td><td>UserProfile (Name, FavoriteItem, CartId: string)</td><td>UserProfile</td>
                         <td>Persistent 30-day cookie that remembers the customer's name, favorite item and open cart id. Drives the greeting and prefills the order form.</td>
                         <td><a href="#tryit-cookie">TryIt</a></td></tr>
@@ -109,12 +121,29 @@
 
                     <!-- ===== Aarav Neogy: add your rows here (copy a row above) ===== -->
                     <tr class="member"><td colspan="7">Aarav Neogy</td></tr>
-                    <tr><td>Aarav Neogy</td><td colspan="6">Components and service to be added.</td></tr>
+                    <tr><td>Aarav Neogy</td><td>ASP.NET User Control</td><td>Captcha.GenerateCode / VerifyCode</td><td>enteredCode (string)</td><td>string / bool</td>
+                        <td>Generates and verifies a random CAPTCHA code stored in Session.</td>
+                        <td><a href="#tryit-captcha">TryIt</a></td></tr>
+                    <tr><td>Aarav Neogy</td><td>ASP.NET Session state</td><td>Delivery Preference Save / Load / Clear</td><td>preference (string)</td><td>string / confirmation</td>
+                        <td>Stores, retrieves, and clears the current delivery preference in the user's ASP.NET Session.</td>
+                        <td><a href="#tryit-session">TryIt</a></td></tr>
+                    <tr><td>Aarav Neogy</td><td>WSDL service (SOAP)</td><td>WebDownload</td><td>url (string)</td><td>string</td>
+                        <td>Downloads and returns the webpage content for the supplied URL using the original Assignment 3 WebDownload service.</td>
+                        <td><a href="#tryit-webdownload">TryIt</a></td></tr>
 
                     <!-- ===== Ruchita Basavaraj Alur: add your rows here (copy a row above) ===== -->
                     <tr class="member"><td colspan="7">Ruchita Basavaraj Alur</td></tr>
                     <tr><td>Ruchita Basavaraj Alur</td><td colspan="6">Components and service to be added.</td></tr>
                 </table>
+            </div>
+
+            <!-- ===================== Local component: CAPTCHA User Control ===================== -->
+            <div class="service" id="tryit-captcha">
+                <h2>Captcha (Local component: ASP.NET User Control)</h2>
+                <p>This User Control generates a short random verification code, stores it in Session, and checks the value entered by the user.</p>
+                <p class="meta">Operations: <span class="sig">GenerateCode()</span>, <span class="sig">VerifyCode(string enteredCode)</span></p>
+                <uc:Captcha ID="captchaTryIt" runat="server" />
+                <p class="hint">Test: enter the displayed code to receive a successful verification message. Select New code to replace it.</p>
             </div>
 
             <!-- ===================== Local component: PattyCrypto DLL (Dennis Gibson) ===================== -->
@@ -157,6 +186,34 @@
                 </div>
                 <p class="hint">Test: Save, then Load (values come back). Clear, then reload the page (greeting disappears) and Load (no cookie).</p>
                 <asp:Label ID="lblCookieResult" runat="server" CssClass="out" Text="Result will appear here." />
+            </div>
+
+            <!-- ===================== Local component: Session state ===================== -->
+            <div class="service" id="tryit-session">
+                <h2>Session State (Local component)</h2>
+                <p>Stores a delivery preference in the current ASP.NET Session so it can be retrieved during later requests from this browser session.</p>
+                <div class="row"><label for="txtSessionPreference">Delivery preference:</label><asp:TextBox ID="txtSessionPreference" runat="server" Text="Leave order at the front door" /></div>
+                <div class="row">
+                    <asp:Button ID="btnSessionSave" runat="server" Text="Save to Session" CssClass="btn" OnClick="btnSessionSave_Click" />
+                    <asp:Button ID="btnSessionLoad" runat="server" Text="Load Session Value" CssClass="btn" OnClick="btnSessionLoad_Click" />
+                    <asp:Button ID="btnSessionClear" runat="server" Text="Clear Session" CssClass="btn" OnClick="btnSessionClear_Click" />
+                </div>
+                <p class="hint">Test: save a preference, select Load Session Value to display it, then select Clear Session and load it again.</p>
+                <asp:Label ID="lblSessionResult" runat="server" CssClass="out" Text="Result will appear here." />
+            </div>
+
+            <!-- ===================== WebDownload service (Aarav Neogy) ===================== -->
+            <div class="service" id="tryit-webdownload">
+                <h2>WebDownload (WSDL/SOAP service, Aarav Neogy)</h2>
+                <p>Calls the original Assignment 3 WebDownload service, which accepts a URL and returns the downloaded webpage content.</p>
+                <p class="meta">Operation: <span class="sig">string WebDownload(string url)</span></p>
+                <div class="row">
+                    <label for="txtWebDownloadUrl">URL:</label>
+                    <asp:TextBox ID="txtWebDownloadUrl" runat="server" Text="https://example.com" />
+                    <asp:Button ID="btnWebDownload" runat="server" Text="Invoke" CssClass="btn" OnClick="btnWebDownload_Click" />
+                </div>
+                <p class="hint">Test with a publicly accessible HTTP or HTTPS webpage URL.</p>
+                <asp:Label ID="lblWebDownloadResult" runat="server" CssClass="out" Text="Result will appear here." />
             </div>
 
             <!-- ===================== Required service 1: Number2Words (WSDL / SOAP) ===================== -->

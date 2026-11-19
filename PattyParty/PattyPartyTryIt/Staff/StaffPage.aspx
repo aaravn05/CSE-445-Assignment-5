@@ -1,12 +1,7 @@
-<%@ Page Language="C#" %>
-<%--
-  Staff page placeholder (Assignment 5).
-  The Default page must already link to this page in Assignment 5. The real page, with
-  Forms authentication and access control, is built in Assignment 6.
---%>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="StaffPage.aspx.cs" Inherits="PattyPartyTryIt.Staff.StaffPage" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
-<head>
+<head runat="server">
     <meta charset="utf-8" />
     <title>Patty Party: Staff Page</title>
     <style>
@@ -16,11 +11,13 @@
     </style>
 </head>
 <body>
-    <div class="banner"><h1>Patty Party Staff Page</h1></div>
-    <div class="wrap">
-        <p>Restaurant staff will log in here to view and manage orders and the menu. Staff accounts are added by the administrator to Staff.xml. Test login: TA / Cse445!</p>
-        <p><b>Coming in Assignment 6.</b></p>
-        <p><a href="../Default.aspx">Back to the Default page</a></p>
-    </div>
+    <form id="form1" runat="server">
+        <div class="banner"><h1>Patty Party Staff Page</h1></div>
+        <div class="wrap">
+            <p>Welcome, <asp:Label ID="lblUsername" runat="server" />.</p>
+            <p><asp:Button ID="btnLogout" runat="server" Text="Log out" OnClick="btnLogout_Click" /></p>
+            <p><a href="../Default.aspx">Back to the Default page</a></p>
+        </div>
+    </form>
 </body>
 </html>
