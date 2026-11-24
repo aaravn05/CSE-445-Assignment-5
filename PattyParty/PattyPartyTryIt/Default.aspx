@@ -118,6 +118,14 @@
                         <td>cartId, customerName, deliveryZip (string); orderId (string)</td><td>OrderReceipt</td>
                         <td>Places an order with 8.6% tax and delivery fee (Phoenix metro only) and reads it back.</td>
                         <td><a href="#tryit-order">TryIt</a></td></tr>
+                    <tr><td>Dennis Gibson</td><td>Member page features (A6)</td><td>Order food, order history, hotline</td>
+                        <td>itemId, quantity (int), toppings, zip (string)</td><td>page</td>
+                        <td>On the protected Member page: orders through OrderService with the cart id kept in the profile cookie, checks delivery weather (Weather5day), shows the hotline (Number2Words), and saves each order id in Member.xml.</td>
+                        <td><a href="Member/MemberPage.aspx">Member page</a> (log in first)</td></tr>
+                    <tr><td>Dennis Gibson</td><td>Local component (XML, A6)</td><td>MemberAccountStore: ChangePassword, AddOrder, GetOrderIds</td>
+                        <td>username, currentPassword, newPassword, orderId (string)</td><td>string (error or null), bool, List&lt;string&gt;</td>
+                        <td>Modify operations on Member.xml: self-service password change (new PattyCrypto hash) and member order history.</td>
+                        <td><a href="Member/MemberPage.aspx">Member page</a> (log in first)</td></tr>
 
                     <!-- ===== Aarav Neogy: add your rows here (copy a row above) ===== -->
                     <tr class="member"><td colspan="7">Aarav Neogy</td></tr>

@@ -78,6 +78,7 @@
     <Compile Include="Proxies\ServiceProxies.cs" />
    
    <Compile Include="Components\ProfileCookie.cs" />
+    <Compile Include="Components\MemberAccountStore.cs" />
 <Compile Include="Components\Captcha.ascx.cs">
   <DependentUpon>Captcha.ascx</DependentUpon>
   <SubType>ASPXCodeBehind</SubType>
