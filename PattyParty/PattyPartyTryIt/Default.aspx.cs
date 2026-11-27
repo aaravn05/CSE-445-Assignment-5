@@ -410,6 +410,72 @@ namespace PattyPartyTryIt
             grid.DataBind();
         }
 
+        // ============================== Session state component (Ruchita Basavaraj Alur) ==============================
+
+        /// <summary>Saves the menu item from the text box as the last viewed item in this user's Session.</summary>
+        protected void btnRuchitaSessionSave_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string itemName = txtSessionItem.Text.Trim();
+                SessionStateComponent.SaveLastViewedItem(Session, itemName);
+                lblRuchitaSessionResult.Text = "Saved menu item: " + HttpUtility.HtmlEncode(itemName);
+            }
+            catch (ArgumentException ex)
+            {
+                lblRuchitaSessionResult.Text = "Error: " + HttpUtility.HtmlEncode(ex.Message);
+            }
+        }
+
+        /// <summary>Reads the last viewed menu item back from this user's Session.</summary>
+        protected void btnRuchitaSessionRetrieve_Click(object sender, EventArgs e)
+        {
+            string itemName = SessionStateComponent.GetLastViewedItem(Session);
+            lblRuchitaSessionResult.Text = string.IsNullOrEmpty(itemName)
+                ? "No menu item has been saved in this session."
+                : "Retrieved menu item: " + HttpUtility.HtmlEncode(itemName);
+        }
+
+        /// <summary>Removes the last viewed menu item from this user's Session.</summary>
+        protected void btnRuchitaSessionClear_Click(object sender, EventArgs e)
+        {
+            SessionStateComponent.ClearLastViewedItem(Session);
+            lblRuchitaSessionResult.Text = "Session item cleared.";
+        }
+
+        // ============================== DeliveryFeeCalculator service (Ruchita Basavaraj Alur) ==============================
+
+        /// <summary>
+        /// Calls the DeliveryFeeCalculator WCF service with the subtotal and distance from the text boxes
+        /// and shows whether delivery is available and what it costs.
+        /// </summary>
+        protected void btnCalculateDeliveryFee_Click(object sender, EventArgs e)
+        {
+            decimal subtotal;
+            decimal distance;
+            if (!decimal.TryParse(txtDeliverySubtotal.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out subtotal) ||
+                !decimal.TryParse(txtDeliveryDistance.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out distance))
+            {
+                lblDeliveryFeeResult.Text = "Please enter valid numbers for the subtotal and the distance.";
+                return;
+            }
+
+            var client = new DeliveryFeeCalculatorClient();
+            try
+            {
+                DeliveryFeeResult result = client.CalculateDeliveryFee(subtotal, distance);
+                client.Close();
+                lblDeliveryFeeResult.Text = result.IsAvailable
+                    ? HttpUtility.HtmlEncode(result.Message) + " Delivery fee: " + Money(result.Fee)
+                    : HttpUtility.HtmlEncode(result.Message);
+            }
+            catch (Exception ex)
+            {
+                client.Abort();
+                lblDeliveryFeeResult.Text = ServiceError("CalculateDeliveryFee", ex);
+            }
+        }
+
         /// <summary>Formats a dollar amount, e.g. $12.50.</summary>
         private static string Money(decimal value)
         {

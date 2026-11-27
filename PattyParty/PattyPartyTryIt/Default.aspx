@@ -141,7 +141,17 @@
 
                     <!-- ===== Ruchita Basavaraj Alur: add your rows here (copy a row above) ===== -->
                     <tr class="member"><td colspan="7">Ruchita Basavaraj Alur</td></tr>
-                    <tr><td>Ruchita Basavaraj Alur</td><td colspan="6">Components and service to be added.</td></tr>
+                    <tr><td>Ruchita Basavaraj Alur</td><td>Global.asax event handlers</td><td>Application_Start / Session_Start</td><td>none (ASP.NET events)</td><td>void</td>
+                        <td>Records the application start time and counts browser sessions in Application state.</td>
+                        <td><!-- TODO Ruchita: add a TryIt section with id="tryit-global" and link it here -->Global.asax</td></tr>
+                    <tr><td>Ruchita Basavaraj Alur</td><td>ASP.NET Session state</td><td>SessionStateComponent.SaveLastViewedItem / GetLastViewedItem / ClearLastViewedItem</td>
+                        <td>itemName (string)</td><td>void / string / void</td>
+                        <td>Stores, retrieves and clears the last viewed menu item in the user's ASP.NET Session.</td>
+                        <td><a href="#tryit-session-ruchita">TryIt</a></td></tr>
+                    <tr><td>Ruchita Basavaraj Alur</td><td>WSDL service (SOAP)</td><td>DeliveryFeeCalculator.CalculateDeliveryFee</td>
+                        <td>orderSubtotal (decimal), distanceMiles (decimal)</td><td>DeliveryFeeResult (IsAvailable, Fee, Message)</td>
+                        <td>Calculates delivery availability and fee from the order subtotal and delivery distance (free over $40, unavailable beyond 8 miles).</td>
+                        <td><a href="#tryit-delivery">TryIt</a></td></tr>
                 </table>
             </div>
 
@@ -198,7 +208,7 @@
 
             <!-- ===================== Local component: Session state ===================== -->
             <div class="service" id="tryit-session">
-                <h2>Session State (Local component)</h2>
+                <h2>Session State (Local component: Session state, Aarav Neogy)</h2>
                 <p>Stores a delivery preference in the current ASP.NET Session so it can be retrieved during later requests from this browser session.</p>
                 <div class="row"><label for="txtSessionPreference">Delivery preference:</label><asp:TextBox ID="txtSessionPreference" runat="server" Text="Leave order at the front door" /></div>
                 <div class="row">
@@ -222,6 +232,36 @@
                 </div>
                 <p class="hint">Test with a publicly accessible HTTP or HTTPS webpage URL.</p>
                 <asp:Label ID="lblWebDownloadResult" runat="server" CssClass="out" Text="Result will appear here." />
+            </div>
+
+            <!-- ===================== Local component: Session state (Ruchita Basavaraj Alur) ===================== -->
+            <div class="service" id="tryit-session-ruchita">
+                <h2>SessionStateComponent (Local component: Session state, Ruchita Basavaraj Alur)</h2>
+                <p>Saves the last viewed menu item for the current user in ASP.NET Session state, retrieves it, and clears it when requested.</p>
+                <p class="meta">Operations: <span class="sig">SaveLastViewedItem(session, itemName)</span>, <span class="sig">GetLastViewedItem(session)</span>,
+                   <span class="sig">ClearLastViewedItem(session)</span></p>
+                <div class="row"><label for="txtSessionItem">Menu item:</label><asp:TextBox ID="txtSessionItem" runat="server" Text="Classic Party Patty" /></div>
+                <div class="row">
+                    <asp:Button ID="btnRuchitaSessionSave" runat="server" Text="Save Item" CssClass="btn" OnClick="btnRuchitaSessionSave_Click" />
+                    <asp:Button ID="btnRuchitaSessionRetrieve" runat="server" Text="Retrieve Item" CssClass="btn" OnClick="btnRuchitaSessionRetrieve_Click" />
+                    <asp:Button ID="btnRuchitaSessionClear" runat="server" Text="Clear Item" CssClass="btn" OnClick="btnRuchitaSessionClear_Click" />
+                </div>
+                <p class="hint">Test: Save "Classic Party Patty", Retrieve it, change the text box and Retrieve again (still the saved value), then Clear and Retrieve (nothing saved).</p>
+                <asp:Label ID="lblRuchitaSessionResult" runat="server" CssClass="out" Text="Result will appear here." />
+            </div>
+
+            <!-- ===================== DeliveryFeeCalculator service (Ruchita Basavaraj Alur) ===================== -->
+            <div class="service" id="tryit-delivery">
+                <h2>DeliveryFeeCalculator (WSDL/SOAP service, Ruchita Basavaraj Alur)</h2>
+                <p>Calculates delivery charges from the order subtotal and the delivery distance.</p>
+                <p class="meta">Operation: <span class="sig">DeliveryFeeResult CalculateDeliveryFee(decimal orderSubtotal, decimal distanceMiles)</span></p>
+                <div class="row"><label for="txtDeliverySubtotal">Order subtotal ($):</label><asp:TextBox ID="txtDeliverySubtotal" runat="server" Text="25.00" /></div>
+                <div class="row">
+                    <label for="txtDeliveryDistance">Distance (miles):</label><asp:TextBox ID="txtDeliveryDistance" runat="server" Text="4" />
+                    <asp:Button ID="btnCalculateDeliveryFee" runat="server" Text="Invoke" CssClass="btn" OnClick="btnCalculateDeliveryFee_Click" />
+                </div>
+                <p class="hint">Test: 25.00 and 4 miles gives $4.00. 45.00 gives free delivery. 25.00 and 10 miles is unavailable. -5 is rejected.</p>
+                <asp:Label ID="lblDeliveryFeeResult" runat="server" CssClass="out" Text="Result will appear here." />
             </div>
 
             <!-- ===================== Required service 1: Number2Words (WSDL / SOAP) ===================== -->

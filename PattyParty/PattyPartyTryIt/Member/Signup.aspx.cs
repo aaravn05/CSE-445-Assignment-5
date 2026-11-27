@@ -7,15 +7,23 @@ using PattyCrypto;
 
 namespace PattyPartyTryIt.Member
 {
+    /// <summary>
+    /// Member self-enrollment page. A new user picks a username and password and must pass the
+    /// CAPTCHA user control (image verifier). The password is hashed locally with the PattyCrypto DLL
+    /// (never sent to a web service) and the account is appended to App_Data/Member.xml.
+    /// </summary>
     public partial class Signup : System.Web.UI.Page
     {
+        /// <summary>Serializes writes to Member.xml so two signups cannot overwrite each other.</summary>
         private static readonly object MemberFileLock = new object();
 
+        /// <summary>Full path of App_Data/Member.xml.</summary>
         private string MemberFilePath
         {
             get { return Server.MapPath("~/App_Data/Member.xml"); }
         }
 
+        /// <summary>Validates the form and CAPTCHA, rejects duplicate usernames, then saves the hashed account.</summary>
         protected void btnSignup_Click(object sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
@@ -70,6 +78,7 @@ namespace PattyPartyTryIt.Member
             }
         }
 
+        /// <summary>Loads Member.xml, or starts a new empty Members document if the file does not exist yet.</summary>
         private XDocument LoadMemberDocument()
         {
             if (!File.Exists(MemberFilePath))
