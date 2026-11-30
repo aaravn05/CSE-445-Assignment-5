@@ -89,6 +89,8 @@
     <Compile Include="Components\Captcha.ascx.designer.cs">
       <DependentUpon>Captcha.ascx</DependentUpon>
     </Compile>
+    <Compile Include="Proxies\DeliveryFeeCalculatorClient.cs" />
+    <Compile Include="Components\MemberAccountStore.cs" />
     <Compile Include="Member\Signup.aspx.cs">
       <DependentUpon>Signup.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

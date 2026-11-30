@@ -8,10 +8,28 @@ using PattyCrypto;
 
 namespace PattyPartyTryIt.Staff
 {
+    /// <summary>
+    /// Staff login page. Staff accounts are added by the administrator to App_Data/Staff.xml
+    /// (passwords stored as PattyCrypto salted hashes). The test account is TA / Cse445!.
+    /// A successful login issues a Forms authentication ticket whose UserData is "Staff",
+    /// which StaffPage.aspx checks before showing its content.
+    /// </summary>
     public partial class StaffLogin : System.Web.UI.Page
     {
+        /// <summary>Serializes reads of Staff.xml with other requests in this page.</summary>
         private static readonly object StaffFileLock = new object();
 
+        /// <summary>A staff member who is already logged in skips this page and goes to the Staff page.</summary>
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack && StaffPage.HasStaffTicket(Request))
+            {
+                Response.Redirect("StaffPage.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
+            }
+        }
+
+        /// <summary>Verifies the staff credentials and issues a Forms ticket marked with the Staff role.</summary>
         protected void btnLogin_Click(object sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
@@ -57,6 +75,7 @@ namespace PattyPartyTryIt.Staff
             }
         }
 
+        /// <summary>Returns the stored "salt:hash" for a username in Staff.xml, or null if there is no such staff member.</summary>
         private string FindPasswordHash(string username)
         {
             string path = Server.MapPath("~/App_Data/Staff.xml");

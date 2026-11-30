@@ -73,5 +73,17 @@ namespace PattyPartyTryIt
         protected global::System.Web.UI.WebControls.TextBox txtSessionPreference;
         protected global::System.Web.UI.WebControls.Label lblSessionResult;
         protected global::System.Web.UI.WebControls.Label lblWebDownloadResult;
+        // Session state TryIt (Ruchita Basavaraj Alur)
+        protected global::System.Web.UI.WebControls.TextBox txtSessionItem;
+        protected global::System.Web.UI.WebControls.Button btnRuchitaSessionSave;
+        protected global::System.Web.UI.WebControls.Button btnRuchitaSessionRetrieve;
+        protected global::System.Web.UI.WebControls.Button btnRuchitaSessionClear;
+        protected global::System.Web.UI.WebControls.Label lblRuchitaSessionResult;
+
+        // DeliveryFeeCalculator TryIt (Ruchita Basavaraj Alur)
+        protected global::System.Web.UI.WebControls.TextBox txtDeliverySubtotal;
+        protected global::System.Web.UI.WebControls.TextBox txtDeliveryDistance;
+        protected global::System.Web.UI.WebControls.Button btnCalculateDeliveryFee;
+        protected global::System.Web.UI.WebControls.Label lblDeliveryFeeResult;
     }
 }
