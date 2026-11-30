@@ -8,7 +8,7 @@ namespace PattyPartyTryIt.Proxies
     /// Client-side copy of the DeliveryFeeCalculator service contract (Ruchita Basavaraj Alur).
     /// The namespace must match the service's contract namespace (ServiceCommon.ContractNamespace).
     /// </summary>
-    [ServiceContract(Namespace = "http://pattyparty.local/services")]
+    [ServiceContract(Namespace = "http://pattyparty.local/services", Name = "IDeliveryFeeCalculator")]
     public interface IDeliveryFeeCalculatorProxy
     {
         /// <summary>Calculates delivery availability and fee from the order subtotal and distance.</summary>
