@@ -443,6 +443,42 @@ namespace PattyPartyTryIt
             lblRuchitaSessionResult.Text = "Session item cleared.";
         }
 
+        // ============================== Global.asax component (Ruchita Basavaraj Alur) ==============================
+
+        /// <summary>
+        /// Reads the values that Global.asax stored in Application state: the start time written by
+        /// Application_Start and the session counter updated by Session_Start.
+        /// </summary>
+        protected void btnGlobalShow_Click(object sender, EventArgs e)
+        {
+            // Touching Session makes sure this browser has a session, so Session_Start has run for it.
+            Session["GlobalTryItVisited"] = true;
+
+            object started = Application["ApplicationStartTime"];
+            object total = Application["TotalSessions"];
+
+            string startText = started is DateTime
+                ? ((DateTime)started).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+                : "(not recorded yet)";
+
+            lblGlobalResult.Text =
+                "Application_Start ran at: " + HttpUtility.HtmlEncode(startText) + "<br />" +
+                "Sessions started since then (Session_Start count): " + HttpUtility.HtmlEncode(Convert.ToString(total ?? 0)) + "<br />" +
+                "Your session id: " + HttpUtility.HtmlEncode(Session.SessionID);
+        }
+
+        /// <summary>
+        /// Ends the current session with Session.Abandon. The next request from this browser gets a new
+        /// session, so Session_Start in Global.asax runs again and the counter goes up by one.
+        /// </summary>
+        protected void btnGlobalNewSession_Click(object sender, EventArgs e)
+        {
+            Session.Abandon();
+            // Clear the session cookie so the browser really starts a new session on the next request.
+            Response.Cookies.Add(new HttpCookie("ASP.NET_SessionId", ""));
+            lblGlobalResult.Text = "Session ended. Select Show Application state to start a new session and see the count go up.";
+        }
+
         // ============================== DeliveryFeeCalculator service (Ruchita Basavaraj Alur) ==============================
 
         /// <summary>
@@ -503,11 +539,50 @@ namespace PattyPartyTryIt
             return "Error calling " + operation + ": " + HttpUtility.HtmlEncode(ex.Message) + hint;
         }
 
-        // Temporary handler until the original WebDownload service is integrated.
+        // ============================== WebDownload service (Aarav Neogy) ==============================
+
+        /// <summary>Longest part of the downloaded page shown on screen, so a large page does not flood the TryIt.</summary>
+        private const int WebDownloadPreviewLength = 2000;
+
+        /// <summary>
+        /// Calls Aarav's WebDownload SOAP service (website75 Page2) with the typed URL and shows the start of
+        /// the returned page content, HTML-encoded so it is displayed as text instead of being rendered.
+        /// </summary>
         protected void btnWebDownload_Click(object sender, EventArgs e)
         {
-            lblWebDownloadResult.Text =
-                "WebDownload service is not yet integrated. Awaiting the original service.";
+            string url = txtWebDownloadUrl.Text.Trim();
+            Uri parsed;
+            if (!Uri.TryCreate(url, UriKind.Absolute, out parsed) ||
+                (parsed.Scheme != Uri.UriSchemeHttp && parsed.Scheme != Uri.UriSchemeHttps))
+            {
+                lblWebDownloadResult.Text = "Please enter a full http:// or https:// URL, for example https://example.com";
+                return;
+            }
+
+            var client = new WebDownloadClient();
+            try
+            {
+                string content = client.WebDownload(url) ?? "";
+                client.Close();
+
+                if (content.Length == 0)
+                {
+                    lblWebDownloadResult.Text = "The service returned no content for " + HttpUtility.HtmlEncode(url) + ".";
+                    return;
+                }
+
+                string preview = content.Length > WebDownloadPreviewLength
+                    ? content.Substring(0, WebDownloadPreviewLength) + "\n..."
+                    : content;
+                lblWebDownloadResult.Text =
+                    "Downloaded " + content.Length.ToString("N0", CultureInfo.InvariantCulture) + " characters from " +
+                    HttpUtility.HtmlEncode(url) + ". First part of the content:<br /><br />" + HttpUtility.HtmlEncode(preview);
+            }
+            catch (Exception ex)
+            {
+                client.Abort();
+                lblWebDownloadResult.Text = ServiceError("WebDownload", ex);
+            }
         }
 
         // ============================== Session State component ==============================

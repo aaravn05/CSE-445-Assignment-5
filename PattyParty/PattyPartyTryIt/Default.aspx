@@ -143,7 +143,7 @@
                     <tr class="member"><td colspan="7">Ruchita Basavaraj Alur</td></tr>
                     <tr><td>Ruchita Basavaraj Alur</td><td>Global.asax event handlers</td><td>Application_Start / Session_Start</td><td>none (ASP.NET events)</td><td>void</td>
                         <td>Records the application start time and counts browser sessions in Application state.</td>
-                        <td><!-- TODO Ruchita: add a TryIt section with id="tryit-global" and link it here -->Global.asax</td></tr>
+                        <td><a href="#tryit-global">TryIt</a></td></tr>
                     <tr><td>Ruchita Basavaraj Alur</td><td>ASP.NET Session state</td><td>SessionStateComponent.SaveLastViewedItem / GetLastViewedItem / ClearLastViewedItem</td>
                         <td>itemName (string)</td><td>void / string / void</td>
                         <td>Stores, retrieves and clears the last viewed menu item in the user's ASP.NET Session.</td>
@@ -248,6 +248,23 @@
                 </div>
                 <p class="hint">Test: Save "Classic Party Patty", Retrieve it, change the text box and Retrieve again (still the saved value), then Clear and Retrieve (nothing saved).</p>
                 <asp:Label ID="lblRuchitaSessionResult" runat="server" CssClass="out" Text="Result will appear here." />
+            </div>
+
+            <!-- ===================== Local component: Global.asax (Ruchita Basavaraj Alur) ===================== -->
+            <div class="service" id="tryit-global">
+                <h2>Global.asax (Local component: application events, Ruchita Basavaraj Alur)</h2>
+                <p>Global.asax handles application-level events. Application_Start runs once when the web application starts and
+                   records the start time in Application state. Session_Start runs once for every new browser session and adds one
+                   to a shared session counter (guarded with Application.Lock so two sessions cannot update it at the same time).</p>
+                <p class="meta">Events: <span class="sig">void Application_Start(object sender, EventArgs e)</span>,
+                   <span class="sig">void Session_Start(object sender, EventArgs e)</span></p>
+                <div class="row">
+                    <asp:Button ID="btnGlobalShow" runat="server" Text="Show Application state" CssClass="btn" OnClick="btnGlobalShow_Click" />
+                    <asp:Button ID="btnGlobalNewSession" runat="server" Text="Start a new session" CssClass="btn" OnClick="btnGlobalNewSession_Click" />
+                </div>
+                <p class="hint">Test: select Show Application state (start time and session count appear). Select Start a new session, then
+                   Show Application state again: the start time stays the same and the session count goes up by one.</p>
+                <asp:Label ID="lblGlobalResult" runat="server" CssClass="out" Text="Result will appear here." />
             </div>
 
             <!-- ===================== DeliveryFeeCalculator service (Ruchita Basavaraj Alur) ===================== -->

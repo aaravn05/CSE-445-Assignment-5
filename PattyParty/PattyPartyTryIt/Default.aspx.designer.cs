@@ -72,6 +72,8 @@ namespace PattyPartyTryIt
         protected global::System.Web.UI.WebControls.GridView gvOrderLines;
         protected global::System.Web.UI.WebControls.TextBox txtSessionPreference;
         protected global::System.Web.UI.WebControls.Label lblSessionResult;
+        protected global::System.Web.UI.WebControls.TextBox txtWebDownloadUrl;
+        protected global::System.Web.UI.WebControls.Button btnWebDownload;
         protected global::System.Web.UI.WebControls.Label lblWebDownloadResult;
         // Session state TryIt (Ruchita Basavaraj Alur)
         protected global::System.Web.UI.WebControls.TextBox txtSessionItem;
@@ -79,6 +81,11 @@ namespace PattyPartyTryIt
         protected global::System.Web.UI.WebControls.Button btnRuchitaSessionRetrieve;
         protected global::System.Web.UI.WebControls.Button btnRuchitaSessionClear;
         protected global::System.Web.UI.WebControls.Label lblRuchitaSessionResult;
+
+        // Global.asax TryIt (Ruchita Basavaraj Alur)
+        protected global::System.Web.UI.WebControls.Button btnGlobalShow;
+        protected global::System.Web.UI.WebControls.Button btnGlobalNewSession;
+        protected global::System.Web.UI.WebControls.Label lblGlobalResult;
 
         // DeliveryFeeCalculator TryIt (Ruchita Basavaraj Alur)
         protected global::System.Web.UI.WebControls.TextBox txtDeliverySubtotal;

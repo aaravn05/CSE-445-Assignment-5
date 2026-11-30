@@ -182,4 +182,32 @@ namespace PattyPartyTryIt.Proxies
             }
         }
     }
+
+    // ------------------------------- WebDownload (SOAP, Aarav Neogy) -------------------------------
+
+    /// <summary>
+    /// Client-side copy of Aarav's Assignment 3 WebDownload service contract. It matches the WSDL at
+    /// website75/Page2/Service1.svc?singleWsdl: portType IService1 in namespace http://tempuri.org/,
+    /// one operation WebDownload(string url) returning string.
+    /// </summary>
+    [ServiceContract(Namespace = "http://tempuri.org/", Name = "IService1")]
+    public interface IService1
+    {
+        /// <summary>Downloads the page at the given URL and returns its content.</summary>
+        [OperationContract]
+        string WebDownload(string url);
+    }
+
+    /// <summary>WCF proxy for the WebDownload service. Uses the "WebDownloadEndpoint" entry in Web.config.</summary>
+    public class WebDownloadClient : ClientBase<IService1>, IService1
+    {
+        /// <summary>Creates the proxy using the named endpoint in Web.config.</summary>
+        public WebDownloadClient() : base("WebDownloadEndpoint") { }
+
+        /// <summary>Calls the remote WebDownload operation.</summary>
+        public string WebDownload(string url)
+        {
+            return Channel.WebDownload(url);
+        }
+    }
 }
