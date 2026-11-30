@@ -70,5 +70,8 @@ namespace PattyPartyTryIt
         protected global::System.Web.UI.WebControls.Button btnGetOrder;
         protected global::System.Web.UI.WebControls.Label lblOrderResult;
         protected global::System.Web.UI.WebControls.GridView gvOrderLines;
+        protected global::System.Web.UI.WebControls.TextBox txtSessionPreference;
+        protected global::System.Web.UI.WebControls.Label lblSessionResult;
+        protected global::System.Web.UI.WebControls.Label lblWebDownloadResult;
     }
 }

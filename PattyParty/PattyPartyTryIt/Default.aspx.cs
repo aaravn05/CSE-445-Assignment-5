@@ -436,5 +436,45 @@ namespace PattyPartyTryIt
                 : "";
             return "Error calling " + operation + ": " + HttpUtility.HtmlEncode(ex.Message) + hint;
         }
+
+        // Temporary handler until the original WebDownload service is integrated.
+        protected void btnWebDownload_Click(object sender, EventArgs e)
+        {
+            lblWebDownloadResult.Text =
+                "WebDownload service is not yet integrated. Awaiting the original service.";
+        }
+
+        // ============================== Session State component ==============================
+
+        protected void btnSessionSave_Click(object sender, EventArgs e)
+        {
+            string preference = txtSessionPreference.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(preference))
+            {
+                lblSessionResult.Text = "Please enter a delivery preference first.";
+                return;
+            }
+
+            SessionStateComponent.SaveLastViewedItem(Session, preference);
+            lblSessionResult.Text = "Saved in Session: " + HttpUtility.HtmlEncode(preference);
+        }
+
+        protected void btnSessionLoad_Click(object sender, EventArgs e)
+        {
+            string preference = SessionStateComponent.GetLastViewedItem(Session);
+
+            lblSessionResult.Text = string.IsNullOrEmpty(preference)
+                ? "No session value found. Save a preference first."
+                : "Loaded from Session: " + HttpUtility.HtmlEncode(preference);
+        }
+
+        protected void btnSessionClear_Click(object sender, EventArgs e)
+        {
+            SessionStateComponent.ClearLastViewedItem(Session);
+            txtSessionPreference.Text = "";
+            lblSessionResult.Text = "Session value cleared.";
+        }
+
     }
 }
