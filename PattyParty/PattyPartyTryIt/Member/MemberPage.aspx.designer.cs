@@ -8,7 +8,36 @@ namespace PattyPartyTryIt.Member
 {
     public partial class MemberPage
     {
+        protected global::System.Web.UI.HtmlControls.HtmlForm form1;
         protected global::System.Web.UI.WebControls.Label lblUsername;
         protected global::System.Web.UI.WebControls.Button btnLogout;
+        protected global::System.Web.UI.WebControls.Label lblHotline;
+        protected global::System.Web.UI.WebControls.Label lblNotMember;
+        protected global::System.Web.UI.WebControls.Panel pnlMember;
+
+        // Order food
+        protected global::System.Web.UI.WebControls.DropDownList ddlItem;
+        protected global::System.Web.UI.WebControls.TextBox txtQuantity;
+        protected global::System.Web.UI.WebControls.TextBox txtToppings;
+        protected global::System.Web.UI.WebControls.Button btnAdd;
+        protected global::System.Web.UI.WebControls.Label lblCart;
+        protected global::System.Web.UI.WebControls.GridView gvCart;
+        protected global::System.Web.UI.WebControls.TextBox txtZip;
+        protected global::System.Web.UI.WebControls.Button btnWeather;
+        protected global::System.Web.UI.WebControls.Button btnPlaceOrder;
+        protected global::System.Web.UI.WebControls.Label lblCheckout;
+
+        // Order history
+        protected global::System.Web.UI.WebControls.Label lblNoOrders;
+        protected global::System.Web.UI.WebControls.DropDownList ddlOrders;
+        protected global::System.Web.UI.WebControls.Button btnViewOrder;
+        protected global::System.Web.UI.WebControls.Label lblOrderDetails;
+
+        // Change password
+        protected global::System.Web.UI.WebControls.TextBox txtCurrent;
+        protected global::System.Web.UI.WebControls.TextBox txtNew;
+        protected global::System.Web.UI.WebControls.TextBox txtNewConfirm;
+        protected global::System.Web.UI.WebControls.Button btnChangePassword;
+        protected global::System.Web.UI.WebControls.Label lblPasswordResult;
     }
 }
